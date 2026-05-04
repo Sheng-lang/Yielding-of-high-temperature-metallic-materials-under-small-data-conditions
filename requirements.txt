@@ -17,6 +17,9 @@ gplearn>=0.4.2
 # SHAP分析
 shap>=0.41.0
 
+# Web Dashboard
+streamlit>=1.28.0
+
 # 可视化
 matplotlib>=3.7.0
 seaborn>=0.12.0
