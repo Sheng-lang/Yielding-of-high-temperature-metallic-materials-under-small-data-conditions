@@ -36,10 +36,11 @@ streamlit.log
 .env
 .conda/
 
-# fonts/ (large, users should download themselves)
-fonts/*.ttf
-fonts/*.otf
-fonts/*.ttc
+# fonts/ — bundled Chinese font (msyh.ttc ~19MB for cross-platform support)
+# To skip large fonts: uncomment the lines below
+# fonts/*.ttf
+# fonts/*.otf
+# fonts/*.ttc
 
 # Temp files
 *.tmp
