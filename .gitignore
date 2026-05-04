@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+.venv/
+
+# Model outputs (large binary files)
+outputs/checkpoints/
+outputs/results/*.yaml
+!outputs/results/training_results.yaml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+streamlit.log
+*.log
+
+# Environment
+.env
+.conda/
+
+# fonts/ (large, users should download themselves)
+fonts/*.ttf
+fonts/*.otf
+fonts/*.ttc
+
+# Temp files
+*.tmp
+*.temp
+.cache/
+.codebuddy/

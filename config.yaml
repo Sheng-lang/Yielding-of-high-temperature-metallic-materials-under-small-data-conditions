@@ -1,0 +1,158 @@
+# ============================================
+# 物理信息GAN-ANN框架配置文件
+# 高熵合金高温屈服强度预测
+# ============================================
+
+# --- 全局设置 ---
+seed: 42
+device: "auto"  # auto / cuda / cpu
+dtype: "float32"
+
+# --- 数据路径 ---
+data:
+  all_materials: "data/all_materials.csv"
+  materials_meta: "data/materials_meta.csv"
+  primary_material_id: 5  # Fe41Mn25Ni24Co8Cr2
+
+# --- 主材料物理参数 ---
+primary_material:
+  name: "Fe41Mn25Ni24Co8Cr2"
+  Tm_K: 1553          # 熔点
+  T0_K: 298           # 参考温度
+  E0_GPa: 80.9        # 参考温度杨氏模量
+  sigma_y0_MPa: 940   # 参考温度屈服强度
+  d0_um: 0.50         # 参考温度晶粒尺寸
+  nu: 0.30            # 泊松比（常数简化）
+
+# --- Eq.22 物理模型 ---
+physics:
+  equation22:
+    # 温度自适应权重策略
+    lambda_strategy: "piecewise"  # piecewise / linear / constant
+    T_threshold_K: 873           # 分界温度
+    lambda_low_T: 1.0            # 低温区(<=T_th)物理约束权重
+    lambda_high_T: 0.1           # 高温区(>T_th)物理约束权重
+    # 可选单调性软约束
+    use_HP_constraint: false     # Hall-Petch单调性 (d越小, sigma越高)
+    use_temp_constraint: true    # 热软化单调性 (T越高, sigma越低)
+    beta_HP: 0.01                # HP约束系数
+    beta_temp: 0.01              # 温度约束系数
+
+# --- Burke晶粒长大方程 ---
+burke:
+  n_exponent: 4       # Burke方程指数 (d^n - d0^n = k*t)
+  # HEA典型参数（需根据文献调整）
+  k_factor: 1e-20     # 长大速率因子 (um^n/s)
+  time_hours: 1.0     # 假设等效保温时间
+
+# --- cGAN数据增强 ---
+gan:
+  enabled: true
+  noise_dim: 16
+  hidden_dim: 64
+  num_layers: 3
+  dropout: 0.2
+  lr_g: 1e-3
+  lr_d: 5e-4
+  epochs: 2000
+  batch_size: 32
+  augment_ratio: 3      # 增强倍数（原始数据的N倍）
+  condition_cols: ["T_K_norm", "E_GPa_norm", "d_effective_um_norm"]
+  target_col: "yield_MPa"
+  # 物理有效性过滤
+  physics_filter:
+    enabled: true
+    max_deviation_percent: 50.0  # 与Eq.22偏差超过此值的样本丢弃
+
+# --- 物理信息ANN ---
+ann:
+  input_dim: 3           # [T, E, d]
+  hidden_dims: [128, 64, 32]
+  output_dim: 1
+  activation: "leaky_relu"
+  dropout: 0.1
+  lr: 1e-3
+  epochs: 500
+  batch_size: 16
+  early_stopping_patience: 50
+  weight_decay: 1e-5
+
+# --- 训练/测试分割 ---
+split:
+  test_ratio: 0.2
+  val_ratio: 0.15
+  stratify_by_temp_bins: true  # 按温度区间分层抽样
+
+# --- 符号回归 ---
+symbolic_regression:
+  enabled: true
+  population_size: 5000
+  generations: 20
+  tournament_size: 10
+  const_range: [-10, 10]
+  p_crossover: 0.8
+  p_subtree_mutation: 0.05
+  p_point_mutation: 0.05
+  p_hoist_mutation: 0.01
+  max_depth: 6
+  parsimony_coefficient: 0.001
+  function_set: ["add", "sub", "mul", "div", "sqrt", "log", "abs", "neg"]
+
+# --- 基线模型 ---
+baselines:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+  svr:
+    C: 100
+    epsilon: 0.1
+    kernel: "rbf"
+  gradient_boosting:
+    n_estimators: 100
+    max_depth: 5
+    learning_rate: 0.1
+  standard_ann:
+    hidden_dims: [128, 64, 32]
+    epochs: 500
+    lr: 1e-3
+
+# --- 评估指标 ---
+evaluation:
+  metrics: ["RMSE", "MAE", "R2"]
+  confidence_interval: 0.95
+  shap_enabled: true
+
+# --- 输出设置 ---
+output:
+  dir: "outputs"
+  save_model: true
+  save_predictions: true
+  save_plots: true
+  figure_dpi: 300
+  figure_format: "png"
+
+# --- 烧蚀实验变体 ---
+ablation:
+  variants:
+    - name: "ann_only"
+      description: "无GAN、无物理约束的纯ANN"
+      use_gan: false
+      use_physics: false
+    - name: "gan_ann"
+      description: "有GAN增强、无物理约束"
+      use_gan: true
+      use_physics: false
+    - name: "physics_ann"
+      description: "有物理约束、无GAN"
+      use_gan: false
+      use_physics: true
+    - name: "full"
+      description: "完整GAN+物理约束ANN"
+      use_gan: true
+      use_physics: true
+    - name: "full_sr"
+      description: "完整模型 + 符号回归蒸馏"
+      use_gan: true
+      use_physics: true
+      use_symbolic: true

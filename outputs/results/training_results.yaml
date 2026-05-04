@@ -1,0 +1,154 @@
+ann_metrics:
+  CI_lower: 13.847124552726747
+  CI_upper: 41.51061143875122
+  MAE: 23.42044448852539
+  MAPE: 7.025858014822006
+  R2: 0.9816181138157845
+  RMSE: 28.961261749267578
+  mean_residual: 17.978107452392578
+  n_samples: 8
+  std_residual: 22.705556869506836
+ann_predictions: "[839.8304  762.65985 589.3082  854.1261  201.10794 701.7374  605.1226\n\
+  \ 600.56757]"
+ann_targets: "[848.5937  744.49805 537.94977 867.13214 150.      697.42255 589.2493\n\
+  \ 575.78973]"
+baselines:
+  GradientBoosting:
+    CI_lower: 23.667295568212467
+    CI_upper: 199.55719132937736
+    MAE: 111.61224344879491
+    MAPE: 24.321660571189092
+    R2: 0.5421404366124394
+    RMSE: 142.0971736009954
+    mean_residual: 87.94494788058245
+    n_samples: 2
+    predictions: !!python/object/apply:numpy.core.multiarray._reconstruct
+      args:
+      - &id001 !!python/name:numpy.ndarray ''
+      - !!python/tuple
+        - 0
+      - !!binary |
+        Yg==
+      state: !!python/tuple
+      - 1
+      - !!python/tuple
+        - 2
+      - &id002 !!python/object/apply:numpy.dtype
+        args:
+        - f8
+        - false
+        - true
+        state: !!python/tuple
+        - 3
+        - <
+        - null
+        - null
+        - null
+        - -1
+        - -1
+        - 0
+      - false
+      - !!binary |
+        GO7wYKn6iUBTSrogddSDQA==
+    std_residual: 111.61224344879491
+  RandomForest:
+    CI_lower: 26.279999999999973
+    CI_upper: 34.039999999999964
+    MAE: 30.159999999999968
+    MAPE: 5.01133293002621
+    R2: 0.9790321995464853
+    RMSE: 30.40855142883327
+    mean_residual: -3.8799999999999955
+    n_samples: 2
+    predictions: !!python/object/apply:numpy.core.multiarray._reconstruct
+      args:
+      - *id001
+      - !!python/tuple
+        - 0
+      - !!binary |
+        Yg==
+      state: !!python/tuple
+      - 1
+      - !!python/tuple
+        - 2
+      - *id002
+      - false
+      - !!binary |
+        SOF6FK6niUAUrkfhetR8QA==
+    std_residual: 30.159999999999968
+  SVR:
+    CI_lower: 46.144440847944225
+    CI_upper: 84.36455348535242
+    MAE: 65.25449716664832
+    MAPE: 12.395580426004175
+    R2: 0.8951622754427175
+    RMSE: 67.9951737476724
+    mean_residual: 19.110056318704096
+    n_samples: 2
+    predictions: !!python/object/apply:numpy.core.multiarray._reconstruct
+      args:
+      - *id001
+      - !!python/tuple
+        - 0
+      - !!binary |
+        Yg==
+      state: !!python/tuple
+      - 1
+      - !!python/tuple
+        - 2
+      - *id002
+      - false
+      - !!binary |
+        /I5lL9hGiUDaiQSb6jqAQA==
+    std_residual: 65.25449716664832
+  StandardMLP:
+    CI_lower: 74.19825858419006
+    CI_upper: 142.55101011625192
+    MAE: 108.37463435022099
+    MAPE: 20.72425302594852
+    R2: 0.7071862577994321
+    RMSE: 113.63576035317864
+    mean_residual: -108.37463435022099
+    n_samples: 2
+    predictions: !!python/object/apply:numpy.core.multiarray._reconstruct
+      args:
+      - *id001
+      - !!python/tuple
+        - 0
+      - !!binary |
+        Yg==
+      state: !!python/tuple
+      - 1
+      - !!python/tuple
+        - 2
+      - *id002
+      - false
+      - !!binary |
+        BUZn92lmiEDtLgQQL0dyQA==
+    std_residual: 34.17637576603093
+symbolic:
+  depth: 60
+  expression: abs(sub(mul(sub(sqrt(-7.430), sub(X1, X0)), sub(mul(sub(mul(-4.566,
+    7.731), sub(mul(sub(sub(X1, X2), sqrt(-7.149)), log(X1)), log(mul(-8.790, X2)))),
+    add(X1, X2)), abs(mul(add(8.314, 9.443), -8.532)))), add(mul(neg(X0), log(7.456)),
+    sub(add(neg(sqrt(mul(abs(sub(mul(neg(-2.892), sub(mul(mul(3.949, -9.887), add(X1,
+    div(X0, X1))), abs(mul(abs(-7.257), neg(X1))))), add(mul(neg(X0), log(7.456)),
+    sub(sqrt(add(div(X0, X1), sub(neg(neg(div(X1, X0))), add(sqrt(sub(sqrt(6.071),
+    add(X2, X2))), mul(abs(-7.257), neg(abs(sub(mul(neg(-2.892), sub(mul(mul(3.949,
+    -9.887), add(X1, X2)), abs(mul(add(8.314, 9.443), -8.532)))), add(sqrt(X1), add(sqrt(add(div(X0,
+    X1), sub(neg(div(X1, X0)), add(sqrt(X2), 9.443)))), add(add(add(X2, X2), neg(6.786)),
+    sqrt(neg(8.507))))))))))))), neg(7.528))))), X1))), abs(add(8.314, 9.443))), neg(7.528)))))
+  formula_text: "\n=== 符号回归结果 ===\n\n归一化空间公式:\n  y_hat = abs(sub(mul(sub(sqrt(-7.430),\
+    \ sub(X1, X0)), sub(mul(sub(mul(-4.566, 7.731), sub(mul(sub(sub(X1, X2), sqrt(-7.149)),\
+    \ log(X1)), log(mul(-8.790, X2)))), add(X1, X2)), abs(mul(add(8.314, 9.443), -8.532)))),\
+    \ add(mul(neg(X0), log(7.456)), sub(add(neg(sqrt(mul(abs(sub(mul(neg(-2.892),\
+    \ sub(mul(mul(3.949, -9.887), add(X1, div(X0, X1))), abs(mul(abs(-7.257), neg(X1))))),\
+    \ add(mul(neg(X0), log(7.456)), sub(sqrt(add(div(X0, X1), sub(neg(neg(div(X1,\
+    \ X0))), add(sqrt(sub(sqrt(6.071), add(X2, X2))), mul(abs(-7.257), neg(abs(sub(mul(neg(-2.892),\
+    \ sub(mul(mul(3.949, -9.887), add(X1, X2)), abs(mul(add(8.314, 9.443), -8.532)))),\
+    \ add(sqrt(X1), add(sqrt(add(div(X0, X1), sub(neg(div(X1, X0)), add(sqrt(X2),\
+    \ 9.443)))), add(add(add(X2, X2), neg(6.786)), sqrt(neg(8.507))))))))))))), neg(7.528))))),\
+    \ X1))), abs(add(8.314, 9.443))), neg(7.528)))))\n\n其中:\n  T_norm = (T - 725.50)\
+    \ / 283.38\n  E_norm = (E - 61.65) / 15.51\n  d_norm = (d - 1.0078) / 0.7944\n\
+    \  y_hat = σ_y_pred (MPa)\n\nR² Score: N/A\n"
+  score: 0.9981634133528894

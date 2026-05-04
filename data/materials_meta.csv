@@ -1,0 +1,9 @@
+material_id,material_name,material_type,Tm_K,T0_K,reference
+1,Al,pure_metal,933,298,[15]
+2,Ni,pure_metal,1726,298,[18]
+3,Tin,pure_metal,505,293,[14]
+4,Ti600,alloy,1953,298,[48]
+5,Fe41Mn25Ni24Co8Cr2,HEA,1553,298,[19]
+6,14YWT,alloy,1729,293,[49]
+7,Al6061_Al2O3,composite,933,298,[16]
+8,Mg_Al2O3,composite,922,298,[17]
